@@ -273,9 +273,68 @@ body:has(.cart[open]) {overflow:hidden}
   .wordmark{font-size:.77rem;letter-spacing:.08em}
   .brand{gap:6px}
 }
+.shop-milan {
+  --cream:#f9edef;--paper:#fff8f8;--ink:#28161d;--muted:#69414f;
+  --accent:#a22960;--line:#e6cdd6;--editorial:#301820;
+}
+.shop-milan .top {
+  min-height:70px;border-bottom:1px solid var(--line);margin-bottom:14px;
+}
+.shop-milan .brand-icon {display:none}
+.shop-milan .wordmark {font:700 clamp(.98rem,2.6vw,1.6rem)/1 Georgia,serif;letter-spacing:.19em}
+.shop-milan .cart-toggle {border-radius:1px;background:var(--editorial)}
+.milan-editorial {
+  grid-template-columns:.88fr 1.12fr;min-height:460px;background:var(--editorial);
+  color:#fff4ef;border-radius:0;position:relative;isolation:isolate
+}
+.milan-editorial .hero-copy {padding:40px clamp(24px,5vw,74px);position:relative;z-index:1}
+.milan-editorial h1 {font-size:clamp(3.65rem,8.6vw,8rem);line-height:.88;letter-spacing:-.075em}
+.milan-editorial .hero-copy p {color:#f0ced8;max-width:31ch}
+.milan-editorial .hero-section-name {
+  margin:0 0 15px;font:700 .73rem system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase
+}
+.milan-editorial .primary {background:#f4b8cc;color:#321926;border-radius:1px}
+.milan-cover {position:relative;margin:0;min-width:0;min-height:100%;overflow:hidden}
+.milan-cover .hero-img {
+  position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;
+  object-fit:cover;object-position:center 52%
+}
+.milan-cover figcaption {
+  position:absolute;right:12px;bottom:12px;padding:6px 10px;
+  background:#fff5f1ed;color:#321926;text-align:right;font-size:.72rem;font-weight:750
+}
+.milan-cover figcaption small {display:block;font-weight:600}
+.shop-milan .catalog {padding:32px 0 46px}
+.shop-milan .catalog-head {border-bottom:2px solid var(--editorial);padding-bottom:12px}
+.shop-milan .catalog-head h2 {font-size:clamp(1.8rem,4.8vw,3.5rem)}
+.shop-milan .filter {border-radius:0;border-color:#c6a1af;padding:8px 13px}
+.shop-milan .filter[aria-pressed=true] {background:var(--editorial)}
+.shop-milan .product {border-radius:0;border:0;border-bottom:1px solid #b08d97}
+.shop-milan .product-photo {background:#f0c8d3}
+.shop-milan .details {padding:13px 0}
+.shop-milan .kind {font-size:.77rem}
+.shop-milan .photo-brand {letter-spacing:.22em}
+.shop-milan .add-order {background:var(--editorial);border-radius:1px}
+.shop-milan .add-order:hover {background:var(--accent)}
+@media(max-width:680px) {
+  .shop-milan .page {width:calc(100% - 24px)}
+  .shop-milan .top {min-height:62px;margin-bottom:8px}
+  .milan-editorial {grid-template-columns:1fr;min-height:0}
+  .milan-editorial .hero-copy {padding:24px 22px}
+  .milan-editorial h1 {font-size:clamp(3.3rem,12vw,6rem)}
+  .milan-editorial .hero-section-name {margin-bottom:10px}
+  .milan-cover {min-height:0;aspect-ratio:1.65}
+  .milan-cover figcaption {right:7px;bottom:7px}
+  .shop-milan .product:first-child:not(:last-child) {
+    grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:12px
+  }
+  .shop-milan .product:first-child:not(:last-child) .product-photo {align-self:start}
+  .shop-milan .product:first-child:not(:last-child) .details {padding:10px 9px 9px 0}
+  .shop-milan .filter {font-size:.77rem;padding:7px 10px}
+}
 </style>
 </head>
-<body>
+<body class="shop-milan">
 <main class="page">
   <header class="top">
     <div class="brand"><span class="brand-icon" aria-hidden="true">MS</span><span class="wordmark">MILAN SHOP</span></div>
@@ -284,20 +343,21 @@ body:has(.cart[open]) {overflow:hidden}
       <button class="cart-toggle" id="cart-toggle" type="button" aria-haspopup="dialog">Carrito <span class="cart-count" id="cart-count">0</span></button>
     </div>
   </header>
-  <section class="hero" aria-labelledby="hero-title">
+  
+  <section class="hero milan-editorial" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <h1 id="hero-title">Maquillaje<br>para tu estilo</h1>
-      <p>Explora tonos y arma tu pedido</p>
-      <a class="primary" href="#catalogo">Ver catálogo</a>
+      <p class="hero-section-name">Maquillaje</p>
+      <h1 id="hero-title">Del live<br>a tu look</h1>
+      <p>Encuentra el tono que viste y pídelo por WhatsApp.</p>
+      <a class="primary" href="#catalogo">Explorar maquillaje</a>
     </div>
-    <div class="hero-art hero-photo"><div class="hero-picture">
-      <span class="hero-photo-brand">Milan Shop</span>
-      <img class="hero-img" src="images/milan-labial.webp" alt="Labial mate">
-      <span class="hero-photo-credit">Labial mate<small>TikTok · @milanshopccs_</small></span>
-    </div></div>
+    <figure class="milan-cover">
+      <img class="hero-img" src="images/milan-labial.webp" alt="Labial mate" width="850" height="850">
+      <figcaption>Labial mate<small>TikTok · @milanshopccs_</small></figcaption>
+    </figure>
   </section>
   <section class="catalog" id="catalogo" aria-labelledby="catalog-title">
-    <div class="catalog-head"><h2 id="catalog-title">Catálogo</h2>
+    <div class="catalog-head"><h2 id="catalog-title">Maquillaje por categoría</h2>
     <div class="filters" role="group" aria-label="Categorías"><button class="filter" data-filter="Todas" aria-pressed="true">Todo</button><button class="filter" data-filter="Labios" aria-pressed="false">Labios</button><button class="filter" data-filter="Ojos" aria-pressed="false">Ojos</button><button class="filter" data-filter="Rostro" aria-pressed="false">Rostro</button></div></div>
     <p class="catalog-intro">Demo · Imágenes generadas y precios de muestra. Confirma modelos, precios y disponibilidad con la tienda.</p>
     <div class="products" id="products"></div>
